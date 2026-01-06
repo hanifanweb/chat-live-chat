@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bun Live Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <h1><i class="fas fa-comments"></i> Bun Live Chat</h1>
+                <div class="subtitle">
+                    <span id="online-status" class="online-indicator">Online</span>
+                    • Real-time chat dengan WebSocket
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span id="connection-status" class="status-connected">🟢 Terhubung</span>
+                <button id="reconnect-btn" style="display: none;">
+                    <i class="fas fa-sync-alt"></i> Sambung Ulang
+                </button>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="chat-controls">
+            <div class="control-group">
+                <label for="username"><i class="fas fa-user"></i> Nama Anda:</label>
+                <input type="text" id="username" placeholder="Masukkan nama..." maxlength="20">
+            </div>
+            
+            <button id="copy-link" class="control-btn">
+                <i class="fas fa-link"></i> Salin Link
+            </button>
+            
+            <button id="clear-chat" class="control-btn secondary">
+                <i class="fas fa-trash"></i> Bersihkan Chat
+            </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="chat-messages" id="messages">
+            <div class="empty-state">
+                <h3><i class="fas fa-comments"></i> Selamat Datang di Live Chat!</h3>
+                <p>Mulai mengobrol dengan mengirim pesan pertama Anda</p>
+                <p><small>Pesan akan muncul di sini...</small></p>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <form id="chat-form">
+                <textarea 
+                    id="message-input" 
+                    placeholder="Ketik pesan Anda di sini... (Tekan Enter untuk mengirim, Shift+Enter untuk baris baru)"
+                    rows="1"
+                    autocomplete="off"
+                ></textarea>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Kirim
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div id="notifications"></div>
+
+    <!-- JavaScript -->
+    <script src="client.js"></script>
+    
+    <!-- Analytics (Opsional) -->
+    <script>
+        // Log page view
+        console.log('🚀 Bun Live Chat loaded');
+        
+        // Handle page visibility
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                console.log('Tab tidak aktif');
+            } else {
+                console.log('Tab aktif kembali');
+            }
+        });
+    </script>
+</body>
+</html>

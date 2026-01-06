@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bun Live Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-screen">
+            <h1>👋 Bun Chat</h1>
+            <p>Masukkan nama untuk bergabung</p>
+            <input type="text" id="username-input" placeholder="Nama Pengguna" maxlength="15">
+            <button id="join-btn">Masuk Ruangan</button>
+        </div>
+
+        <div id="chat-screen" class="hidden">
+            <header>
+                <h2>💬 Ruang Publik</h2>
+                <button id="leave-btn" class="danger">Keluar</button>
+            </header>
+            
+            <div id="messages-area">
+                </div>
+
+            <div class="input-area">
+                <input type="text" id="message-input" placeholder="Ketik pesan..." autocomplete="off">
+                <button id="send-btn">➤</button>
+            </div>
+        </div>
+    </div>
+    <script src="client.js"></script>
+</body>
+</html>

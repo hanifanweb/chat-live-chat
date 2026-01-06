@@ -1,0 +1,45 @@
+/* style.css */
+:root {
+    --primary: #f472b6; /* Bun Pink-ish */
+    --bg: #f3f4f6;
+    --chat-bg: #ffffff;
+    --text: #1f2937;
+    --my-msg: #e0e7ff;
+    --other-msg: #f3f4f6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+body { background-color: var(--bg); height: 100vh; display: flex; justify-content: center; align-items: center; }
+
+.container { width: 100%; max-width: 480px; height: 100%; max-height: 800px; background: var(--chat-bg); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 8px; }
+
+/* Login Screen */
+#login-screen { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; gap: 1rem; }
+input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; width: 100%; font-size: 1rem; }
+button { padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+button:hover { opacity: 0.9; }
+button.danger { background: #ef4444; font-size: 0.8rem; padding: 5px 10px; }
+
+/* Chat Screen */
+.hidden { display: none !important; }
+
+#chat-screen { display: flex; flex-direction: column; height: 100%; }
+
+header { padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: white; }
+
+#messages-area { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+/* Message Bubbles */
+.message { max-width: 80%; padding: 8px 12px; border-radius: 10px; position: relative; animation: popIn 0.2s ease-out; }
+.message.system { align-self: center; background: #fee2e2; color: #881337; font-size: 0.8rem; font-style: italic; }
+.message.mine { align-self: flex-end; background: var(--my-msg); border-bottom-right-radius: 0; }
+.message.others { align-self: flex-start; background: var(--other-msg); border-bottom-left-radius: 0; }
+
+.meta { font-size: 0.7rem; color: #6b7280; margin-bottom: 2px; display: flex; justify-content: space-between; gap: 10px; }
+.text { word-wrap: break-word; }
+
+/* Input Area */
+.input-area { padding: 15px; border-top: 1px solid #eee; display: flex; gap: 10px; }
+
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }

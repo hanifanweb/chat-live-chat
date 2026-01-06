@@ -1,0 +1,12 @@
+{
+  "name": "bun-live-chat",
+  "version": "1.0.0",
+  "description": "Real-time chat app with Bun",
+  "main": "server.js",
+  "scripts": {
+    "start": "bun run server.js"
+  },
+  "keywords": ["chat", "realtime", "websocket"],
+  "author": "Your Name",
+  "license": "MIT"
+}
